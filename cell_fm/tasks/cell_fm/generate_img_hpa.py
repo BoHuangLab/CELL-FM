@@ -100,9 +100,11 @@ def main(args) -> None:
 
             generated_save_dir = save_file / 'generated'
             real_save_dir = save_file / 'real'
+            cell_save_dir = save_file / 'cell'
 
             generated_save_dir.mkdir(parents=True, exist_ok=True)
             real_save_dir.mkdir(parents=True, exist_ok=True)
+            cell_save_dir.mkdir(parents=True, exist_ok=True)
 
             # save images
             for j in range(batch_start, batch_end):
@@ -110,6 +112,8 @@ def main(args) -> None:
                 save_image(sample[j - batch_start], generated_save_dir / f'img_{j}.png', normalize=True, value_range=(-1, 1))
                 # save protein images
                 save_image(batch_prot_imgs[j - batch_start], real_save_dir / f'img_{j}.png', normalize=True, value_range=(-1, 1))
+                # save cell images (RGB = nucleus, ER, microtubules), used by cell_fm/tasks/vit_cls/compute_metrics_hpa.py
+                save_image(batch_cell_imgs[j - batch_start], cell_save_dir / f'img_{j}.png', normalize=True, value_range=(-1, 1))
 
     logger.info("Done!")
 
